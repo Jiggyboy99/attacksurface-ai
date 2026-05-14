@@ -1,0 +1,107 @@
+INFO:     Started server process [33936]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60901 - "POST /scan HTTP/1.1" 200 OK
+subfinder unavailable, falling back to root domain: 'subfinder' not found on PATH — install it before scanning
+nmap unavailable: 'nmap' not found on PATH — install it before scanning
+nuclei unavailable: 'nuclei' not found on PATH — install it before scanning
+Executive summary generation failed: ANTHROPIC_API_KEY environment variable not set
+INFO:     127.0.0.1:58022 - "GET /scan/09da0bd7-0759-4c52-a219-d7b2e415fcfe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51500 - "OPTIONS / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51500 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51500 - "OPTIONS / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53400 - "OPTIONS /scan HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53400 - "POST /scan HTTP/1.1" 200 OK
+subfinder unavailable, falling back to root domain: 'subfinder' not found on PATH — install it before scanning
+INFO:     127.0.0.1:53400 - "OPTIONS /scan/ef9130ce-79a2-46c3-a3be-09a17227f92e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53400 - "GET /scan/ef9130ce-79a2-46c3-a3be-09a17227f92e HTTP/1.1" 200 OK
+nmap unavailable: 'nmap' not found on PATH — install it before scanning
+nuclei unavailable: 'nuclei' not found on PATH — install it before scanning
+Executive summary generation failed: ANTHROPIC_API_KEY environment variable not set
+INFO:     127.0.0.1:53400 - "OPTIONS /scan/ef9130ce-79a2-46c3-a3be-09a17227f92e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53400 - "GET /scan/ef9130ce-79a2-46c3-a3be-09a17227f92e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53400 - "OPTIONS /results/ef9130ce-79a2-46c3-a3be-09a17227f92e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53400 - "GET /results/ef9130ce-79a2-46c3-a3be-09a17227f92e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59049 - "OPTIONS /scan HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59049 - "POST /scan HTTP/1.1" 200 OK
+subfinder unavailable, falling back to root domain: 'subfinder' not found on PATH — install it before scanning
+INFO:     127.0.0.1:59049 - "OPTIONS /scan/b12c6fb4-81e4-424e-9ddf-743475a2c743 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59049 - "GET /scan/b12c6fb4-81e4-424e-9ddf-743475a2c743 HTTP/1.1" 200 OK
+nmap unavailable: 'nmap' not found on PATH — install it before scanning
+nuclei unavailable: 'nuclei' not found on PATH — install it before scanning
+Executive summary generation failed: ANTHROPIC_API_KEY environment variable not set
+INFO:     127.0.0.1:59049 - "OPTIONS /scan/b12c6fb4-81e4-424e-9ddf-743475a2c743 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59049 - "GET /scan/b12c6fb4-81e4-424e-9ddf-743475a2c743 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59049 - "OPTIONS /results/b12c6fb4-81e4-424e-9ddf-743475a2c743 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59049 - "GET /results/b12c6fb4-81e4-424e-9ddf-743475a2c743 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52720 - "OPTIONS /scan HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52720 - "POST /scan HTTP/1.1" 200 OK
+subfinder unavailable, falling back to root domain: 'subfinder' not found on PATH — install it before scanning
+INFO:     127.0.0.1:52720 - "OPTIONS /scan/df08a107-84e4-46a2-b560-a47176a35347 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52720 - "GET /scan/df08a107-84e4-46a2-b560-a47176a35347 HTTP/1.1" 200 OK
+nmap unavailable: 'nmap' not found on PATH — install it before scanning
+nuclei unavailable: 'nuclei' not found on PATH — install it before scanning
+Executive summary generation failed: ANTHROPIC_API_KEY environment variable not set
+INFO:     127.0.0.1:52720 - "OPTIONS /scan/df08a107-84e4-46a2-b560-a47176a35347 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52720 - "GET /scan/df08a107-84e4-46a2-b560-a47176a35347 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52720 - "OPTIONS /results/df08a107-84e4-46a2-b560-a47176a35347 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52720 - "GET /results/df08a107-84e4-46a2-b560-a47176a35347 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52707 - "OPTIONS /scan HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52707 - "POST /scan HTTP/1.1" 200 OK
+subfinder unavailable, falling back to root domain: 'subfinder' not found on PATH — install it before scanning
+INFO:     127.0.0.1:52707 - "OPTIONS /scan/506500b4-f08f-41d3-85fe-e034f4d8d079 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52707 - "GET /scan/506500b4-f08f-41d3-85fe-e034f4d8d079 HTTP/1.1" 200 OK
+nmap unavailable: 'nmap' not found on PATH — install it before scanning
+nuclei unavailable: 'nuclei' not found on PATH — install it before scanning
+Executive summary generation failed: ANTHROPIC_API_KEY environment variable not set
+INFO:     127.0.0.1:52707 - "OPTIONS /scan/506500b4-f08f-41d3-85fe-e034f4d8d079 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52707 - "GET /scan/506500b4-f08f-41d3-85fe-e034f4d8d079 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52707 - "OPTIONS /results/506500b4-f08f-41d3-85fe-e034f4d8d079 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52707 - "GET /results/506500b4-f08f-41d3-85fe-e034f4d8d079 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62592 - "OPTIONS /scan HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62592 - "POST /scan HTTP/1.1" 200 OK
+subfinder unavailable, falling back to root domain: 'subfinder' not found on PATH — install it before scanning
+INFO:     127.0.0.1:62592 - "OPTIONS /scan/adfd6bab-035b-4607-baa4-f8ceec774820 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62592 - "GET /scan/adfd6bab-035b-4607-baa4-f8ceec774820 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62592 - "OPTIONS /scan/adfd6bab-035b-4607-baa4-f8ceec774820 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62592 - "GET /scan/adfd6bab-035b-4607-baa4-f8ceec774820 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62592 - "OPTIONS /scan/adfd6bab-035b-4607-baa4-f8ceec774820 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62592 - "GET /scan/adfd6bab-035b-4607-baa4-f8ceec774820 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62592 - "OPTIONS /scan/adfd6bab-035b-4607-baa4-f8ceec774820 HTTP/1.1" 200 OK
+nmap unavailable: 'nmap' not found on PATH — install it before scanning
+nuclei unavailable: 'nuclei' not found on PATH — install it before scanning
+Executive summary generation failed: ANTHROPIC_API_KEY environment variable not set
+INFO:     127.0.0.1:62592 - "GET /scan/adfd6bab-035b-4607-baa4-f8ceec774820 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62592 - "OPTIONS /results/adfd6bab-035b-4607-baa4-f8ceec774820 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62592 - "GET /results/adfd6bab-035b-4607-baa4-f8ceec774820 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57145 - "OPTIONS / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57145 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65486 - "OPTIONS /scan HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65486 - "POST /scan HTTP/1.1" 200 OK
+subfinder unavailable, falling back to root domain: 'subfinder' not found on PATH — install it before scanning
+INFO:     127.0.0.1:65486 - "OPTIONS /scan/6d9c4b8f-69cc-4cc0-a971-a559cd755788 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65486 - "GET /scan/6d9c4b8f-69cc-4cc0-a971-a559cd755788 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65486 - "OPTIONS /scan/6d9c4b8f-69cc-4cc0-a971-a559cd755788 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65486 - "GET /scan/6d9c4b8f-69cc-4cc0-a971-a559cd755788 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65486 - "OPTIONS /scan/6d9c4b8f-69cc-4cc0-a971-a559cd755788 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65486 - "GET /scan/6d9c4b8f-69cc-4cc0-a971-a559cd755788 HTTP/1.1" 200 OK
+nmap unavailable: 'nmap' not found on PATH — install it before scanning
+nuclei unavailable: 'nuclei' not found on PATH — install it before scanning
+Executive summary generation failed: ANTHROPIC_API_KEY environment variable not set
+INFO:     127.0.0.1:65486 - "OPTIONS /scan/6d9c4b8f-69cc-4cc0-a971-a559cd755788 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65486 - "GET /scan/6d9c4b8f-69cc-4cc0-a971-a559cd755788 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65486 - "OPTIONS /results/6d9c4b8f-69cc-4cc0-a971-a559cd755788 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65486 - "GET /results/6d9c4b8f-69cc-4cc0-a971-a559cd755788 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54381 - "OPTIONS /scan HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54381 - "POST /scan HTTP/1.1" 200 OK
+subfinder unavailable, falling back to root domain: 'subfinder' not found on PATH — install it before scanning
+INFO:     127.0.0.1:54381 - "OPTIONS /scan/43a01618-4c56-459c-a14e-3ae090db08be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54381 - "GET /scan/43a01618-4c56-459c-a14e-3ae090db08be HTTP/1.1" 200 OK
+nmap unavailable: 'nmap' not found on PATH — install it before scanning
+nuclei unavailable: 'nuclei' not found on PATH — install it before scanning
+Executive summary generation failed: ANTHROPIC_API_KEY environment variable not set
+INFO:     127.0.0.1:54381 - "OPTIONS /scan/43a01618-4c56-459c-a14e-3ae090db08be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54381 - "GET /scan/43a01618-4c56-459c-a14e-3ae090db08be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54381 - "OPTIONS /results/43a01618-4c56-459c-a14e-3ae090db08be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54381 - "GET /results/43a01618-4c56-459c-a14e-3ae090db08be HTTP/1.1" 200 OK

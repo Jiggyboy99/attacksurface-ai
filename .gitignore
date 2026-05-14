@@ -1,0 +1,19 @@
+# Environment variables - NEVER commit this
+backend/.env
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Database
+backend/attacksurface.db
+
+# Logs
+*.txt
+uvicorn_*.txt
+
+# Virtual environment
+backend/venv/
+venv/

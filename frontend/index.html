@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AttackSurface AI</title>
+  <style>
+    /* ── Design tokens ── */
+    :root {
+      --bg:          #0d1117;
+      --bg-card:     #161b22;
+      --bg-hover:    #1c2230;
+      --bg-input:    #0d1117;
+      --border:      #30363d;
+      --border-focus:#58a6ff;
+      --text:        #e6edf3;
+      --text-muted:  #7d8590;
+      --text-dim:    #4a5568;
+      --accent:      #58a6ff;
+      --accent-glow: rgba(88,166,255,0.15);
+      --green:       #3fb950;
+      --yellow:      #d29922;
+      --orange:      #db6d28;
+      --red:         #f85149;
+      --purple:      #bc8cff;
+      --critical:    #f85149;
+      --high:        #db6d28;
+      --medium:      #d29922;
+      --low:         #3fb950;
+      --info:        #58a6ff;
+      --radius:      8px;
+      --radius-lg:   12px;
+      --shadow:      0 4px 24px rgba(0,0,0,0.4);
+    }
+    [data-theme="light"] {
+      --bg:          #f6f8fa;
+      --bg-card:     #ffffff;
+      --bg-hover:    #f0f3f6;
+      --bg-input:    #ffffff;
+      --border:      #d0d7de;
+      --border-focus:#0969da;
+      --text:        #1f2328;
+      --text-muted:  #636c76;
+      --text-dim:    #a0aab4;
+      --accent:      #0969da;
+      --accent-glow: rgba(9,105,218,0.10);
+      --shadow:      0 4px 24px rgba(0,0,0,0.08);
+    }
+
+    /* ── Reset / base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 14px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+
+    /* ── Scrollbars ── */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* ── Animations ── */
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: .3; }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slide-in {
+      from { opacity: 0; transform: translateX(-8px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    .fade-in  { animation: fade-in  .25s ease both; }
+    .slide-in { animation: slide-in .2s  ease both; }
+
+    /* ── Layout ── */
+    #app { display: flex; flex-direction: column; min-height: 100vh; }
+
+    header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.3px;
+    }
+    .brand-icon {
+      width: 28px; height: 28px;
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+    }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+
+    .theme-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: var(--radius);
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: border-color .15s, color .15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    main {
+      flex: 1;
+      padding: 24px;
+      max-width: 1440px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* ── Scan input hero ── */
+    .scan-hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .scan-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent-glow) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .scan-hero h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      letter-spacing: -0.4px;
+    }
+    .scan-hero p { color: var(--text-muted); font-size: .875rem; margin-bottom: 20px; }
+
+    .scan-form {
+      display: flex;
+      gap: 10px;
+      max-width: 640px;
+    }
+    .scan-input {
+      flex: 1;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-size: .9rem;
+      padding: 9px 14px;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+      font-family: "SF Mono", "Fira Code", monospace;
+    }
+    .scan-input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .scan-input::placeholder { color: var(--text-dim); }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: .875rem;
+      font-weight: 600;
+      padding: 9px 20px;
+      transition: opacity .15s, transform .1s;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { opacity: .88; }
+    .btn-ghost {
+      background: var(--bg-hover);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+
+    /* ── Status bar ── */
+    #status-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+    }
+    #status-bar.visible { display: flex; }
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .status-dot.pending  { background: var(--yellow); animation: pulse-dot 1.4s ease infinite; }
+    .status-dot.running  { background: var(--accent);  animation: pulse-dot 1s   ease infinite; }
+    .status-dot.completed{ background: var(--green); }
+    .status-dot.failed   { background: var(--red); }
+    .status-text { font-size: .875rem; flex: 1; }
+    .status-text strong { color: var(--text); }
+    .status-meta { font-size: .8rem; color: var(--text-muted); }
+
+    /* ── Metrics row ── */
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    @media (max-width: 900px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .metrics { grid-template-columns: 1fr; } }
+
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .2s;
+    }
+    .metric-card:hover { border-color: var(--accent); }
+    .metric-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin-bottom: 8px; }
+    .metric-value {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .metric-sub { font-size: .78rem; color: var(--text-muted); }
+    .metric-icon {
+      position: absolute;
+      right: 16px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 28px;
+      opacity: 0.08;
+    }
+
+    .risk-critical .metric-value { color: var(--critical); }
+    .risk-high     .metric-value { color: var(--high); }
+    .risk-medium   .metric-value { color: var(--medium); }
+    .risk-low      .metric-value { color: var(--green); }
+
+    /* ── Main content grid ── */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 900px) { .content-grid { grid-template-columns: 1fr; } }
+
+    /* ── Panel ── */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 400px;
+    }
+    .panel-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .panel-title {
+      font-size: .8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .panel-count {
+      background: var(--bg-hover);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: .7rem;
+      padding: 1px 8px;
+      color: var(--text-muted);
+    }
+    .panel-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    /* ── Asset list ── */
+    .asset-item {
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background .15s;
+      border: 1px solid transparent;
+      margin-bottom: 4px;
+    }
+    .asset-item:hover { background: var(--bg-hover); }
+    .asset-item.active {
+      background: var(--accent-glow);
+      border-color: var(--accent);
+    }
+    .asset-hostname {
+      font-size: .85rem;
+      font-family: "SF Mono", "Fira Code", monospace;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .asset-meta {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+    .asset-tag {
+      font-size: .7rem;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: var(--bg-hover);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .asset-tag.port { border-color: var(--purple); color: var(--purple); }
+    .asset-tag.svc  { border-color: var(--accent); color: var(--accent); }
+
+    /* ── Vuln findings ── */
+    .vuln-item {
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+      animation: fade-in .2s ease both;
+    }
+    .vuln-item:hover { border-color: var(--accent); background: var(--bg-hover); }
+    .vuln-header { display: flex; align-items: flex-start; gap: 10px; }
+    .vuln-name {
+      font-size: .875rem;
+      font-weight: 600;
+      flex: 1;
+      line-height: 1.3;
+    }
+    .sev-badge {
+      font-size: .65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .sev-critical { background: rgba(248,81,73,.15); color: var(--critical); border: 1px solid rgba(248,81,73,.3); }
+    .sev-high     { background: rgba(219,109,40,.15); color: var(--high);     border: 1px solid rgba(219,109,40,.3); }
+    .sev-medium   { background: rgba(210,153,34,.15); color: var(--medium);   border: 1px solid rgba(210,153,34,.3); }
+    .sev-low      { background: rgba(63,185,80,.15);  color: var(--low);      border: 1px solid rgba(63,185,80,.3); }
+    .sev-info     { background: rgba(88,166,255,.12); color: var(--info);     border: 1px solid rgba(88,166,255,.25); }
+    .sev-unknown  { background: var(--bg-hover); color: var(--text-muted);    border: 1px solid var(--border); }
+
+    .vuln-endpoint {
+      font-size: .75rem;
+      font-family: "SF Mono", "Fira Code", monospace;
+      color: var(--text-muted);
+      margin-top: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .vuln-summary {
+      font-size: .8rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.5;
+      display: none;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+    .vuln-item.expanded .vuln-summary { display: block; }
+    .vuln-remediation {
+      font-size: .78rem;
+      color: var(--green);
+      margin-top: 6px;
+      padding: 6px 10px;
+      background: rgba(63,185,80,.07);
+      border-left: 3px solid var(--green);
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* ── Executive summary ── */
+    .exec-summary-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .exec-summary-body {
+      padding: 20px 24px;
+      font-size: .9rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Log panel ── */
+    .log-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .log-body {
+      padding: 12px 16px;
+      font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace;
+      font-size: .78rem;
+      max-height: 200px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+    }
+    .log-line {
+      display: flex;
+      gap: 12px;
+      padding: 2px 0;
+      animation: slide-in .15s ease both;
+      border-bottom: 1px solid transparent;
+    }
+    .log-line:last-child { border-bottom: none; }
+    .log-time { color: var(--text-dim); flex-shrink: 0; }
+    .log-msg  { color: var(--text-muted); flex: 1; }
+    .log-msg.ok   { color: var(--green); }
+    .log-msg.warn { color: var(--yellow); }
+    .log-msg.err  { color: var(--red); }
+    .log-msg.info { color: var(--accent); }
+
+    /* ── Empty states ── */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 200px;
+      gap: 10px;
+      color: var(--text-dim);
+      text-align: center;
+    }
+    .empty-icon { font-size: 36px; opacity: .4; }
+    .empty-label { font-size: .8rem; }
+
+    /* ── Spinner ── */
+    .spinner {
+      width: 14px; height: 14px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: inline-block;
+    }
+
+    /* ── Misc utils ── */
+    .hidden { display: none !important; }
+    .text-muted { color: var(--text-muted); }
+    .mono { font-family: "SF Mono", "Fira Code", monospace; }
+  </style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      AttackSurface <span style="color:var(--accent)">AI</span>
+    </div>
+    <div class="header-actions">
+      <span id="api-status" class="text-muted" style="font-size:.78rem;"></span>
+      <button class="theme-btn" id="theme-toggle" title="Toggle theme">☀ Light</button>
+    </div>
+  </header>
+
+  <!-- ── Main ── -->
+  <main>
+
+    <!-- Scan input hero -->
+    <div class="scan-hero">
+      <h1>External Attack Surface Scan</h1>
+      <p>Enumerate subdomains, probe live services, detect open ports, and triage vulnerabilities with AI.</p>
+      <div class="scan-form">
+        <input
+          class="scan-input"
+          id="domain-input"
+          type="text"
+          placeholder="example.com"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="btn btn-primary" id="scan-btn" onclick="startScan()">
+          <span id="scan-btn-icon">▶</span>
+          Run Scan
+        </button>
+        <button class="btn btn-ghost hidden" id="stop-btn" onclick="stopPolling()">
+          ✕ Stop
+        </button>
+      </div>
+    </div>
+
+    <!-- Status bar -->
+    <div id="status-bar">
+      <div class="status-dot" id="status-dot"></div>
+      <div class="status-text" id="status-text">Initialising…</div>
+      <div class="status-meta" id="status-meta"></div>
+    </div>
+
+    <!-- Metrics -->
+    <div class="metrics" id="metrics-row">
+      <div class="metric-card" id="metric-assets">
+        <div class="metric-label">Assets Found</div>
+        <div class="metric-value">—</div>
+        <div class="metric-sub">hosts &amp; services</div>
+        <div class="metric-icon">🖥</div>
+      </div>
+      <div class="metric-card" id="metric-vulns">
+        <div class="metric-label">Vulnerabilities</div>
+        <div class="metric-value">—</div>
+        <div class="metric-sub">findings detected</div>
+        <div class="metric-icon">🐛</div>
+      </div>
+      <div class="metric-card" id="metric-critical">
+        <div class="metric-label">Critical / High</div>
+        <div class="metric-value">—</div>
+        <div class="metric-sub">need immediate action</div>
+        <div class="metric-icon">🔥</div>
+      </div>
+      <div class="metric-card" id="metric-risk">
+        <div class="metric-label">Risk Score</div>
+        <div class="metric-value">—</div>
+        <div class="metric-sub">out of 10</div>
+        <div class="metric-icon">🎯</div>
+      </div>
+    </div>
+
+    <!-- Log panel (shown during scan) -->
+    <div class="log-panel" id="log-panel">
+      <div class="panel-header">
+        <div class="panel-title">⌨ Scan Log</div>
+        <button class="btn btn-ghost" style="padding:3px 10px;font-size:.75rem;" onclick="clearLog()">Clear</button>
+      </div>
+      <div class="log-body" id="log-body"></div>
+    </div>
+
+    <!-- Assets + Vulns grid -->
+    <div class="content-grid" id="results-grid">
+      <!-- Assets panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🖥 Assets <span class="panel-count" id="asset-count">0</span></div>
+          <span style="font-size:.75rem;color:var(--text-muted);">Click to filter</span>
+        </div>
+        <div class="panel-body" id="asset-list">
+          <div class="empty-state">
+            <div class="empty-icon">🔍</div>
+            <div class="empty-label">Start a scan to discover assets</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vulnerabilities panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🐛 Vulnerabilities <span class="panel-count" id="vuln-count">0</span></div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="sev-filter" onchange="renderVulns()" style="background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);padding:3px 8px;font-size:.75rem;outline:none;cursor:pointer;">
+              <option value="">All severities</option>
+              <option value="critical">Critical</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+              <option value="info">Info</option>
+            </select>
+          </div>
+        </div>
+        <div class="panel-body" id="vuln-list">
+          <div class="empty-state">
+            <div class="empty-icon">✅</div>
+            <div class="empty-label">No findings yet</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Executive summary -->
+    <div class="exec-summary-panel" id="exec-panel">
+      <div class="panel-header">
+        <div class="panel-title">🤖 AI Executive Summary</div>
+        <span id="exec-status" style="font-size:.75rem;color:var(--text-muted);">Awaiting scan completion</span>
+      </div>
+      <div class="exec-summary-body" id="exec-body" style="color:var(--text-dim);font-style:italic;">
+        The executive summary will appear here once the scan completes and AI analysis is finished.
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  /* ═══════════════════════════════════════
+     Config
+  ═══════════════════════════════════════ */
+  const API_BASE = "http://localhost:8000";
+  const POLL_INTERVAL = 5000;
+
+  /* ═══════════════════════════════════════
+     State
+  ═══════════════════════════════════════ */
+  let state = {
+    scanId:          null,
+    pollTimer:       null,
+    status:          null,
+    assets:          [],
+    vulns:           [],
+    selectedAssetId: null,  // null = show all
+    startedAt:       null,
+  };
+
+  /* ═══════════════════════════════════════
+     Theme
+  ═══════════════════════════════════════ */
+  (function initTheme() {
+    const saved = localStorage.getItem("theme") || "dark";
+    document.documentElement.setAttribute("data-theme", saved);
+    updateThemeBtn(saved);
+  })();
+
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+    updateThemeBtn(next);
+  });
+
+  function updateThemeBtn(theme) {
+    document.getElementById("theme-toggle").textContent =
+      theme === "dark" ? "☀ Light" : "☾ Dark";
+  }
+
+  /* ═══════════════════════════════════════
+     API helpers
+  ═══════════════════════════════════════ */
+  async function apiFetch(path, opts = {}) {
+    const resp = await fetch(API_BASE + path, {
+      headers: { "Content-Type": "application/json", ...opts.headers },
+      ...opts,
+    });
+    if (!resp.ok) {
+      const body = await resp.text();
+      throw new Error(`HTTP ${resp.status}: ${body}`);
+    }
+    return resp.json();
+  }
+
+  /* ═══════════════════════════════════════
+     Scan lifecycle
+  ═══════════════════════════════════════ */
+  async function startScan() {
+    const domain = document.getElementById("domain-input").value.trim();
+    if (!domain) {
+      document.getElementById("domain-input").focus();
+      return;
+    }
+
+    // reset state
+    stopPolling();
+    state = {
+      scanId: null, pollTimer: null, status: null,
+      assets: [], vulns: [], selectedAssetId: null,
+      startedAt: Date.now(),
+    };
+    resetUI();
+    clearLog();
+
+    setScanBtnLoading(true);
+    log(`Starting scan for ${domain}…`, "info");
+
+    try {
+      const data = await apiFetch("/scan", {
+        method: "POST",
+        body: JSON.stringify({ domain }),
+      });
+      state.scanId = data.scan_id;
+      log(`Scan created — ID: ${data.scan_id}`, "ok");
+      showStatusBar("pending", `Scan queued for <strong>${domain}</strong>`);
+      startPolling();
+    } catch (err) {
+      log(`Failed to start scan: ${err.message}`, "err");
+      setScanBtnLoading(false);
+      showStatusBar("failed", `Error: ${err.message}`);
+    }
+  }
+
+  function startPolling() {
+    poll();
+    state.pollTimer = setInterval(poll, POLL_INTERVAL);
+  }
+
+  function stopPolling() {
+    if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
+    setScanBtnLoading(false);
+    document.getElementById("stop-btn").classList.add("hidden");
+  }
+
+  async function poll() {
+    if (!state.scanId) return;
+    try {
+      const data = await apiFetch(`/scan/${state.scanId}`);
+      const elapsed = state.startedAt ? Math.round((Date.now() - state.startedAt) / 1000) : null;
+      updateStatusBar(data, elapsed);
+
+      if (data.status === "completed") {
+        stopPolling();
+        log("Scan completed — fetching results…", "ok");
+        await fetchResults();
+      } else if (data.status === "failed") {
+        stopPolling();
+        log("Scan failed.", "err");
+      } else {
+        document.getElementById("stop-btn").classList.remove("hidden");
+        // infer progress stage from elapsed time
+        if (elapsed < 15)        log("Enumerating subdomains (subfinder)…", "info");
+        else if (elapsed < 35)   log("Probing live HTTP endpoints…", "info");
+        else if (elapsed < 70)   log("Running port scan (nmap)…", "info");
+        else if (elapsed < 150)  log("Running vulnerability scan (nuclei)…", "info");
+        else                     log("Running AI triage…", "info");
+      }
+    } catch (err) {
+      log(`Poll error: ${err.message}`, "warn");
+    }
+  }
+
+  async function fetchResults() {
+    try {
+      const data = await apiFetch(`/results/${state.scanId}`);
+      state.assets = data.assets || [];
+      state.vulns  = data.vulnerabilities || [];
+
+      renderMetrics(data);
+      renderAssets();
+      renderVulns();
+      renderExecSummary(data.scan);
+      log(`Rendered ${state.assets.length} assets, ${state.vulns.length} findings.`, "ok");
+    } catch (err) {
+      log(`Failed to fetch results: ${err.message}`, "err");
+    }
+  }
+
+  /* ═══════════════════════════════════════
+     Render helpers
+  ═══════════════════════════════════════ */
+  function renderMetrics(data) {
+    const scan   = data.scan;
+    const assets = data.assets  || [];
+    const vulns  = data.vulnerabilities || [];
+
+    const critical = vulns.filter(v => v.severity === "critical").length;
+    const high      = vulns.filter(v => v.severity === "high").length;
+    const risk      = scan.risk_score ?? 0;
+
+    setMetric("metric-assets",   assets.length, `${assets.length} discovered`);
+    setMetric("metric-vulns",    vulns.length,  `across all assets`);
+    setMetric("metric-critical", `${critical}/${high}`, `critical / high`);
+
+    const riskCard = document.getElementById("metric-risk");
+    riskCard.querySelector(".metric-value").textContent = risk.toFixed(1);
+    riskCard.querySelector(".metric-sub").textContent   = riskLabel(risk);
+    riskCard.className = `metric-card ${riskClass(risk)}`;
+  }
+
+  function setMetric(id, val, sub) {
+    const card = document.getElementById(id);
+    card.querySelector(".metric-value").textContent = val;
+    if (sub) card.querySelector(".metric-sub").textContent = sub;
+  }
+
+  function riskLabel(score) {
+    if (score >= 7) return "Critical risk";
+    if (score >= 5) return "High risk";
+    if (score >= 3) return "Medium risk";
+    if (score >  0) return "Low risk";
+    return "No findings";
+  }
+  function riskClass(score) {
+    if (score >= 7) return "risk-critical";
+    if (score >= 5) return "risk-high";
+    if (score >= 3) return "risk-medium";
+    return "risk-low";
+  }
+
+  function renderAssets() {
+    const list = document.getElementById("asset-list");
+    document.getElementById("asset-count").textContent = state.assets.length;
+
+    if (!state.assets.length) {
+      list.innerHTML = `<div class="empty-state"><div class="empty-icon">🖥</div><div class="empty-label">No assets discovered</div></div>`;
+      return;
+    }
+
+    // Group by hostname, collapsing port rows under their host
+    const hostMap = {};
+    for (const a of state.assets) {
+      const key = a.hostname;
+      if (!hostMap[key]) hostMap[key] = { asset: a, ports: [] };
+      if (a.port) hostMap[key].ports.push(a);
+    }
+
+    list.innerHTML = Object.entries(hostMap).map(([hostname, { asset, ports }]) => {
+      const portTags = ports.slice(0, 6).map(p =>
+        `<span class="asset-tag port">${p.port}</span>`
+      ).join("");
+      const extraPorts = ports.length > 6 ? `<span class="asset-tag">+${ports.length - 6}</span>` : "";
+      const svcTag = asset.service
+        ? `<span class="asset-tag svc">${esc(asset.service.split(":")[0])}</span>` : "";
+      const ipTag = asset.ip_address
+        ? `<span class="asset-tag">${esc(asset.ip_address)}</span>` : "";
+
+      return `<div class="asset-item slide-in" data-id="${asset.id}" data-hostname="${esc(hostname)}" onclick="selectAsset(this, '${asset.id}', '${esc(hostname)}')">
+        <div class="asset-hostname">${esc(hostname)}</div>
+        <div class="asset-meta">${ipTag}${svcTag}${portTags}${extraPorts}</div>
+      </div>`;
+    }).join("");
+  }
+
+  function selectAsset(el, assetId, hostname) {
+    document.querySelectorAll(".asset-item").forEach(i => i.classList.remove("active"));
+    if (state.selectedAssetId === assetId) {
+      state.selectedAssetId = null;
+    } else {
+      el.classList.add("active");
+      state.selectedAssetId = assetId;
+    }
+    renderVulns();
+  }
+
+  function renderVulns() {
+    const list      = document.getElementById("vuln-list");
+    const sevFilter = document.getElementById("sev-filter").value;
+
+    let filtered = state.vulns;
+    if (state.selectedAssetId) {
+      // show vulns for selected asset_id AND the hostname-matched ones
+      const hostname = document.querySelector(`.asset-item.active`)?.dataset.hostname || "";
+      filtered = filtered.filter(v =>
+        v.asset_id === state.selectedAssetId ||
+        (v.endpoint && v.endpoint.includes(hostname))
+      );
+    }
+    if (sevFilter) filtered = filtered.filter(v => v.severity === sevFilter);
+
+    document.getElementById("vuln-count").textContent = filtered.length;
+
+    if (!filtered.length) {
+      const msg = state.selectedAssetId ? "No findings for this asset" : "No findings to display";
+      list.innerHTML = `<div class="empty-state"><div class="empty-icon">✅</div><div class="empty-label">${msg}</div></div>`;
+      return;
+    }
+
+    // Sort: critical → high → medium → low → info
+    const sevOrder = { critical: 0, high: 1, medium: 2, low: 3, info: 4, unknown: 5 };
+    filtered = [...filtered].sort((a, b) =>
+      (sevOrder[a.severity] ?? 5) - (sevOrder[b.severity] ?? 5)
+    );
+
+    list.innerHTML = filtered.map(v => {
+      const sev = v.severity || "unknown";
+      return `<div class="vuln-item" onclick="toggleVuln(this)">
+        <div class="vuln-header">
+          <div class="vuln-name">${esc(v.title)}</div>
+          <span class="sev-badge sev-${sev}">${sev}</span>
+        </div>
+        ${v.endpoint ? `<div class="vuln-endpoint">→ ${esc(v.endpoint)}</div>` : ""}
+        <div class="vuln-summary">
+          ${v.ai_summary ? `<p>${esc(v.ai_summary)}</p>` : ""}
+          ${v.description && v.description !== v.ai_summary ? `<p style="margin-top:6px;">${esc(v.description)}</p>` : ""}
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  function toggleVuln(el) {
+    const wasExpanded = el.classList.contains("expanded");
+    document.querySelectorAll(".vuln-item.expanded").forEach(e => e.classList.remove("expanded"));
+    if (!wasExpanded) el.classList.add("expanded");
+  }
+
+  function renderExecSummary(scan) {
+    const body   = document.getElementById("exec-body");
+    const status = document.getElementById("exec-status");
+    if (scan.executive_summary) {
+      body.textContent = scan.executive_summary;
+      body.style.color = "var(--text)";
+      body.style.fontStyle = "normal";
+      status.textContent = "Generated by Claude AI";
+      status.style.color = "var(--green)";
+    } else {
+      body.textContent = "No executive summary was generated for this scan.";
+      status.textContent = "Not available";
+    }
+  }
+
+  /* ═══════════════════════════════════════
+     Status bar
+  ═══════════════════════════════════════ */
+  function showStatusBar(status, msg, meta = "") {
+    const bar  = document.getElementById("status-bar");
+    const dot  = document.getElementById("status-dot");
+    const text = document.getElementById("status-text");
+    const m    = document.getElementById("status-meta");
+
+    bar.classList.add("visible");
+    dot.className = `status-dot ${status}`;
+    text.innerHTML = msg;
+    m.textContent  = meta;
+  }
+
+  function updateStatusBar(data, elapsed) {
+    const statusLabels = {
+      pending:   "Scan queued — waiting for worker…",
+      running:   "Scan in progress…",
+      completed: "Scan complete",
+      failed:    "Scan failed",
+    };
+    const elapsedStr = elapsed != null ? `${elapsed}s elapsed` : "";
+    showStatusBar(data.status, `<strong>${data.domain}</strong> — ${statusLabels[data.status] || data.status}`, elapsedStr);
+  }
+
+  /* ═══════════════════════════════════════
+     Log
+  ═══════════════════════════════════════ */
+  function log(msg, type = "") {
+    const body = document.getElementById("log-body");
+    const now  = new Date().toLocaleTimeString("en-GB", { hour12: false });
+    const line = document.createElement("div");
+    line.className = "log-line";
+    line.innerHTML = `<span class="log-time">${now}</span><span class="log-msg ${type}">${esc(msg)}</span>`;
+    body.appendChild(line);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function clearLog() {
+    document.getElementById("log-body").innerHTML = "";
+  }
+
+  /* ═══════════════════════════════════════
+     UI helpers
+  ═══════════════════════════════════════ */
+  function setScanBtnLoading(loading) {
+    const btn  = document.getElementById("scan-btn");
+    const icon = document.getElementById("scan-btn-icon");
+    btn.disabled = loading;
+    icon.className = loading ? "spinner" : "";
+    icon.textContent = loading ? "" : "▶";
+  }
+
+  function resetUI() {
+    // metrics
+    ["metric-assets","metric-vulns","metric-critical","metric-risk"].forEach(id => {
+      const c = document.getElementById(id);
+      c.querySelector(".metric-value").textContent = "—";
+    });
+
+    // panels
+    document.getElementById("asset-list").innerHTML =
+      `<div class="empty-state"><div class="empty-icon">🔍</div><div class="empty-label">Discovering assets…</div></div>`;
+    document.getElementById("vuln-list").innerHTML =
+      `<div class="empty-state"><div class="empty-icon">🔍</div><div class="empty-label">Scanning for vulnerabilities…</div></div>`;
+    document.getElementById("asset-count").textContent = "0";
+    document.getElementById("vuln-count").textContent  = "0";
+
+    // exec summary
+    const body = document.getElementById("exec-body");
+    body.textContent  = "The executive summary will appear here once the scan completes and AI analysis is finished.";
+    body.style.color  = "var(--text-dim)";
+    body.style.fontStyle = "italic";
+    document.getElementById("exec-status").textContent = "Awaiting scan completion";
+    document.getElementById("exec-status").style.color = "";
+  }
+
+  function esc(str) {
+    if (!str) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* ═══════════════════════════════════════
+     Enter key on input
+  ═══════════════════════════════════════ */
+  document.getElementById("domain-input").addEventListener("keydown", e => {
+    if (e.key === "Enter") startScan();
+  });
+
+  /* ═══════════════════════════════════════
+     API connectivity check on load
+  ═══════════════════════════════════════ */
+  (async function checkApi() {
+    const el = document.getElementById("api-status");
+    try {
+      await apiFetch("/");
+      el.textContent = "● API connected";
+      el.style.color = "var(--green)";
+    } catch {
+      el.textContent = "● API offline";
+      el.style.color = "var(--red)";
+    }
+  })();
+</script>
+</body>
+</html>
